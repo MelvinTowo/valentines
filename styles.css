@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #ff9fb3 0, #ff4d6d 35%, #3b0d3a 100%);
+  color: #fff;
+  padding: 1rem;
+}
+
+.container {
+  text-align: center;
+  padding: 2.5rem 2rem 3rem;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+  max-width: 480px;
+  width: 90%;
+  position: relative;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+   flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.9rem 1.8rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn.yes {
+  background: linear-gradient(135deg, #ffb3c6, #ff4d6d);
+  color: #3b0d3a;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  box-shadow: 0 10px 25px rgba(255, 77, 109, 0.55);
+}
+
+.btn.yes:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(255, 77, 109, 0.8);
+}
+
+.btn.no {
+  background: #555;
+  color: #ddd;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  opacity: 0.7;
+  transform-origin: center;
+}
+
+.btn.no:hover {
+  /* We'll move it away with JS; keep hover subtle. */
+  background: #444;
+}
+
+.celebration {
+  margin-top: 0.5rem;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.celebration h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.celebration p {
+  margin-bottom: 0.9rem;
+}
+
+#valentineImage {
+  max-width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+  display: none;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .container {
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 0.9rem;
+  }
+
+  .btn.yes {
+    padding-inline: 2.1rem;
+  }
+
+  .btn.no {
+    font-size: 0.8rem;
+  }
+}
